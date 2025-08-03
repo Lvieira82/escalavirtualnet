@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gerador de Escala</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f9fc;
+            margin: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #005a9c;
+        }
+        form {
+            margin-bottom: 20px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        label {
+            margin-right: 10px;
+        }
+        input[type="number"],
+        input[type="text"],
+        input[type="date"] {
+            padding: 5px;
+            margin-right: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #005a9c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #004080;
+        }
+        .restricao {
+            margin-bottom: 10px;
+        }
+        .mensagem {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gerador de Escala Mensal</h1>
+
+    {% if mensagem %}
+        <div class="mensagem">{{ mensagem }}</div>
+    {% endif %}
+
+    <!-- Botão para atualizar nomes do CSV -->
+    <form method="post" style="display: inline;">
+        {% csrf_token %}
+        <input type="hidden" name="acao" value="atualizar_nomes">
+        <button type="submit">Atualizar Nomes do CSV</button>
+    </form>
+
+    <!-- Formulário principal para gerar escala -->
+    <form method="post">
+        {% csrf_token %}
+        <label>Mês:</label>
+        <input type="number" name="mes" min="1" max="12" required>
+        <label>Ano:</label>
+        <input type="number" name="ano" min="1900" max="2100" required>
+
+        <h3>Adicionar Restrições</h3>
+        <div id="restricoes">
+            <div class="restricao">
+                <label>Nome:</label>
+                <input type="text" name="nome">
+                <label>Data Início:</label>
+                <input type="date" name="data_inicio">
+                <label>Data Fim:</label>
+                <input type="date" name="data_fim">
+            </div>
+        </div>
+        <button type="button" onclick="addRestricao()">+ Adicionar Restrição</button>
+
+        <br><br>
+        <button type="submit">Gerar Escala (PDF)</button>
+    </form>
+
+    <script>
+        function addRestricao() {
+            const container = document.getElementById('restricoes');
+            const nova = document.createElement('div');
+            nova.className = "restricao";
+            nova.innerHTML = `
+                <label>Nome:</label>
+                <input type="text" name="nome">
+                <label>Data Início:</label>
+                <input type="date" name="data_inicio">
+                <label>Data Fim:</label>
+                <input type="date" name="data_fim">
+            `;
+            container.appendChild(nova);
+        }
+    </script>
+</body>
+</html>
+
+
